@@ -15,6 +15,10 @@ const userSchema = new mongoose.Schema(
     },
     resetOtp: { type: String },
     resetOtpExpiry: { type: Date },
+    aiUsage: {
+      date: { type: String },                       // e.g. "2026-11-01"
+      count: { type: Number, default: 0 },
+    },
   },
   { timestamps: true }
 );

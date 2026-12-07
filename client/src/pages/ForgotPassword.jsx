@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import axios from 'axios'
 import { useNavigate } from 'react-router-dom'
-import { Sparkles } from 'lucide-react'
+import { Sparkles, Mail, KeyRound, Lock, ArrowRight, ArrowLeft } from 'lucide-react'
+import GlassCard from '../components/ui/GlassCard'
 
 function ForgotPassword() {
   const navigate = useNavigate()
@@ -57,78 +58,138 @@ function ForgotPassword() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center px-6" style={{ background: '#F8FAFC', fontFamily: 'Inter, sans-serif' }}>
-      <div className="w-full max-w-sm bg-white rounded-3xl border border-slate-200/90 shadow-sm p-8 flex flex-col items-center gap-5">
-        <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-amber-500 to-orange-400 flex items-center justify-center text-white shadow-md shadow-amber-500/30">
-          <Sparkles size={28} />
-        </div>
+    <div
+      className="min-h-screen bg-[#090B10] text-slate-100"
+      style={{ fontFamily: 'Inter, sans-serif' }}
+    >
+      
 
-        <div className="text-center">
-          <h1 className="text-2xl font-bold text-slate-900" style={{ fontFamily: 'Space Grotesk, sans-serif' }}>
-            {step === 'email' && 'Reset your password'}
-            {step === 'otp' && 'Enter the code'}
-            {step === 'reset' && 'Set a new password'}
-          </h1>
-          <p className="text-sm text-slate-500 mt-1">
-            {step === 'email' && "We'll send a code to your email."}
-            {step === 'otp' && `Check ${email} for a 6-digit code.`}
-            {step === 'reset' && 'Choose a new password for your account.'}
-          </p>
-        </div>
+      <main className="mx-auto flex min-h-[calc(100vh-4rem)] max-w-md flex-col items-center justify-center px-6 py-10">
+        <GlassCard className="flex w-full flex-col items-center gap-5 p-7 sm:p-8">
+          <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-indigo-400/30 bg-indigo-500/20 text-indigo-300 shadow-lg shadow-indigo-500/15">
+            <Sparkles size={26} />
+          </div>
 
-        {message && step === 'otp' && (
-          <p className="text-emerald-600 text-xs font-medium bg-emerald-50 px-3 py-2 rounded-xl w-full text-center">{message}</p>
-        )}
+          <div className="text-center">
+            <h1
+              className="text-2xl font-bold tracking-tight text-white"
+              style={{ fontFamily: 'Space Grotesk, sans-serif' }}
+            >
+              {step === 'email' && 'Reset your password'}
+              {step === 'otp' && 'Enter the code'}
+              {step === 'reset' && 'Set a new password'}
+            </h1>
+            <p className="mt-1 text-sm text-slate-400">
+              {step === 'email' && "We'll send a code to your email."}
+              {step === 'otp' && `Check ${email} for a 6-digit code.`}
+              {step === 'reset' && 'Choose a new password for your account.'}
+            </p>
+          </div>
 
-        {step === 'email' && (
-          <form onSubmit={handleSendOtp} className="flex flex-col gap-3 w-full">
-            <input
-              type="email" placeholder="Email Address" required
-              value={email} onChange={(e) => setEmail(e.target.value)}
-              className="p-3 rounded-2xl text-sm border border-slate-200 bg-slate-50 text-slate-800 focus:outline-none focus:border-amber-500 focus:bg-white transition-all"
-            />
-            {error && <p className="text-rose-600 text-xs font-medium">{error}</p>}
-            <button type="submit" disabled={loading}
-              className="mt-1 bg-amber-500 hover:bg-amber-600 text-white px-5 py-3 rounded-2xl text-sm font-bold shadow-md shadow-amber-500/20 transition-all disabled:opacity-50">
-              {loading ? 'Sending...' : 'Send Code'}
-            </button>
-          </form>
-        )}
+          {message && step === 'otp' && (
+            <p className="w-full rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-2 text-center text-xs font-medium text-emerald-300">
+              {message}
+            </p>
+          )}
 
-        {step === 'otp' && (
-          <form onSubmit={handleVerifyOtp} className="flex flex-col gap-3 w-full">
-            <input
-              type="text" placeholder="6-digit code" required maxLength={6}
-              value={otp} onChange={(e) => setOtp(e.target.value)}
-              className="p-3 rounded-2xl text-sm text-center tracking-[0.5em] font-bold border border-slate-200 bg-slate-50 text-slate-800 focus:outline-none focus:border-amber-500 focus:bg-white transition-all"
-            />
-            {error && <p className="text-rose-600 text-xs font-medium">{error}</p>}
-            <button type="submit" disabled={loading}
-              className="mt-1 bg-amber-500 hover:bg-amber-600 text-white px-5 py-3 rounded-2xl text-sm font-bold shadow-md shadow-amber-500/20 transition-all disabled:opacity-50">
-              {loading ? 'Verifying...' : 'Verify Code'}
-            </button>
-          </form>
-        )}
+          {step === 'email' && (
+            <form onSubmit={handleSendOtp} className="flex w-full flex-col gap-3.5">
+              <div className="relative">
+                <Mail className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                <input
+                  type="email"
+                  placeholder="Email Address"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  className="w-full rounded-2xl border border-white/10 bg-white/5 py-3 pr-3.5 pl-10 text-sm text-white placeholder-slate-500 transition-all focus:border-indigo-500 focus:bg-white/[0.08] focus:outline-none"
+                />
+              </div>
+              {error && (
+                <p className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-xs font-medium text-rose-300">
+                  {error}
+                </p>
+              )}
+              <button
+                type="submit"
+                disabled={loading}
+                className="mt-1 flex items-center justify-center gap-2 rounded-2xl bg-indigo-600 px-5 py-3 text-sm font-bold text-white shadow-md shadow-indigo-600/25 transition-all hover:bg-indigo-500 disabled:opacity-50"
+              >
+                <span>{loading ? 'Sending...' : 'Send Code'}</span>
+                <ArrowRight className="h-4 w-4" />
+              </button>
+            </form>
+          )}
 
-        {step === 'reset' && (
-          <form onSubmit={handleResetPassword} className="flex flex-col gap-3 w-full">
-            <input
-              type="password" placeholder="New password" required
-              value={newPassword} onChange={(e) => setNewPassword(e.target.value)}
-              className="p-3 rounded-2xl text-sm border border-slate-200 bg-slate-50 text-slate-800 focus:outline-none focus:border-amber-500 focus:bg-white transition-all"
-            />
-            {error && <p className="text-rose-600 text-xs font-medium">{error}</p>}
-            <button type="submit" disabled={loading}
-              className="mt-1 bg-amber-500 hover:bg-amber-600 text-white px-5 py-3 rounded-2xl text-sm font-bold shadow-md shadow-amber-500/20 transition-all disabled:opacity-50">
-              {loading ? 'Resetting...' : 'Reset Password'}
-            </button>
-          </form>
-        )}
+          {step === 'otp' && (
+            <form onSubmit={handleVerifyOtp} className="flex w-full flex-col gap-3.5">
+              <div className="relative">
+                <KeyRound className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                <input
+                  type="text"
+                  placeholder="6-digit code"
+                  required
+                  maxLength={6}
+                  value={otp}
+                  onChange={(e) => setOtp(e.target.value)}
+                  className="w-full rounded-2xl border border-white/10 bg-white/5 py-3 pr-3.5 pl-10 text-center text-sm font-bold tracking-[0.5em] text-white placeholder-slate-500 transition-all focus:border-indigo-500 focus:bg-white/[0.08] focus:outline-none"
+                />
+              </div>
+              {error && (
+                <p className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-xs font-medium text-rose-300">
+                  {error}
+                </p>
+              )}
+              <button
+                type="submit"
+                disabled={loading}
+                className="mt-1 flex items-center justify-center gap-2 rounded-2xl bg-indigo-600 px-5 py-3 text-sm font-bold text-white shadow-md shadow-indigo-600/25 transition-all hover:bg-indigo-500 disabled:opacity-50"
+              >
+                <span>{loading ? 'Verifying...' : 'Verify Code'}</span>
+                <ArrowRight className="h-4 w-4" />
+              </button>
+            </form>
+          )}
 
-        <button onClick={() => navigate('/')} className="text-slate-500 text-sm hover:text-slate-700">
-          Back to login
-        </button>
-      </div>
+          {step === 'reset' && (
+            <form onSubmit={handleResetPassword} className="flex w-full flex-col gap-3.5">
+              <div className="relative">
+                <Lock className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                <input
+                  type="password"
+                  placeholder="New password"
+                  required
+                  value={newPassword}
+                  onChange={(e) => setNewPassword(e.target.value)}
+                  className="w-full rounded-2xl border border-white/10 bg-white/5 py-3 pr-3.5 pl-10 text-sm text-white placeholder-slate-500 transition-all focus:border-indigo-500 focus:bg-white/[0.08] focus:outline-none"
+                />
+              </div>
+              {error && (
+                <p className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-xs font-medium text-rose-300">
+                  {error}
+                </p>
+              )}
+              <button
+                type="submit"
+                disabled={loading}
+                className="mt-1 flex items-center justify-center gap-2 rounded-2xl bg-indigo-600 px-5 py-3 text-sm font-bold text-white shadow-md shadow-indigo-600/25 transition-all hover:bg-indigo-500 disabled:opacity-50"
+              >
+                <span>{loading ? 'Resetting...' : 'Reset Password'}</span>
+                <ArrowRight className="h-4 w-4" />
+              </button>
+            </form>
+          )}
+
+          <button
+            type="button"
+            onClick={() => navigate('/')}
+            className="flex items-center gap-1.5 text-sm text-slate-400 transition-colors hover:text-white"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            <span>Back to login</span>
+          </button>
+        </GlassCard>
+      </main>
     </div>
   )
 }
