@@ -14,6 +14,7 @@ import connectDB from './config/db.js';
 import Message from './models/Message.js';
 import paymentRoutes from './routes/paymentRoutes.js';
 import taskRoutes from './routes/taskRoutes.js';
+import aiRoutes from './routes/aiRoutes.js';
 
 connectDB();
 
@@ -49,6 +50,7 @@ app.use('/api/resources', resourceRoutes);
 app.use('/api/messages', messageRoutes);
 app.use('/api/payments', paymentRoutes);
 app.use('/api/tasks', taskRoutes);
+app.use('/api/ai', aiRoutes);
 
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok' });
